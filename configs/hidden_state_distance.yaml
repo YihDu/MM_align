@@ -1,0 +1,27 @@
+seed: 42
+
+model:
+  type: llava
+  path: /data4/huyan/public_models/llava-1.5-7b-hf
+  dtype: float16
+
+dataset:
+  name: coco
+  data_path: /data4/huyan/duyihang_DataSpace/COCO2017_new/download
+  split: val2017
+  multilingual_caption_dir: /data4/huyan/duyihang_DataSpace/COCO2017_new/tranlation/caption_val2017_multilingual_Qwen3
+  languages: [en, zh, ar, es, ru, th]
+
+experiment:
+  max_samples: 100
+  batch_size: 2
+  anchor_language: en
+  noise_scale: 5.0
+  num_workers: 0
+  distributed: true
+  delete_rank_files_after_merge: false
+
+output:
+  directory: outputs/hidden_state_distance
+  plot: true
+

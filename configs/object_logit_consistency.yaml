@@ -1,0 +1,30 @@
+seed: 42
+
+model:
+  type: llava
+  path: /data4/huyan/public_models/llava-1.5-13b-hf
+  device: auto
+  dtype: float16
+  quantization: 4bit
+
+dataset:
+  data_dir: /data4/huyan/duyihang_DataSpace/COCO2017_new/download
+  split: val2017
+  instances: annotations/instances_val2017.json
+  captions: annotations/captions_val2017.json
+  max_annotations: 3
+  area_min: 1000
+  area_max: 5000
+  require_unique_category: true
+
+experiment:
+  num_images: 100
+  prompt_template: caption_check_multi
+  use_all_captions: true
+  caption_index: 0
+  top_k: 5
+  debug_bbox: false
+
+output:
+  directory: outputs/object_logit
+
